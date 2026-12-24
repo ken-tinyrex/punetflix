@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#000000" />
+    <meta name="description" content="Punetflix streams open movies and public-domain classics." />
+    <link rel="icon" href="/logo.svg" type="image/svg+xml" />
+    <title>Punetflix</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <div id="splash" role="status"><img src="/logo.svg" alt="Loading Punetflix" /></div>
+    <main id="stage" aria-label="Punetflix"></main>
+
+    <form id="search" role="search">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m15.5 15.5 5 5" /></svg>
+      <input type="search" placeholder="Search films" aria-label="Search films" autocomplete="off" enterkeyhint="search" />
+    </form>
+
+    <dialog id="player" aria-labelledby="player-title">
+      <header>
+        <button type="button" id="player-back" aria-label="Close player">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5m6-7-7 7 7 7" /></svg>
+        </button>
+        <h1 id="player-title"></h1>
+      </header>
+      <video controls playsinline preload="metadata"></video>
+      <div id="player-error" role="alert" hidden>
+        <p>This film didn't load. Check your connection, then try again.</p>
+        <button type="button" id="player-retry">Try again</button>
+      </div>
+    </dialog>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,97 @@
+@import '@fontsource-variable/unbounded';
+@import '@fontsource-variable/figtree';
+
+:root {
+  color-scheme: dark;
+  --safe-top: env(safe-area-inset-top);
+  --text: #f4efff;
+  --muted: #aa9fc4;
+  --violet: #7a00ff;
+  --magenta: #ea12ff;
+  font-family: 'Figtree Variable', system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  height: 100%;
+  background: #000;
+  color: var(--text);
+  /* Pixi owns scrolling; clip also stops focus from scrolling the page. */
+  overflow: clip;
+  overscroll-behavior: none;
+}
+#stage { position: fixed; inset: 0; }
+#stage canvas { display: block; touch-action: none; }
+
+#splash {
+  position: fixed; inset: 0; z-index: 5;
+  display: grid; place-items: center;
+  padding: 24px; text-align: center;
+  background: #000;
+  transition: opacity .4s;
+}
+#splash img { width: 112px; filter: drop-shadow(0 0 28px #7a00ff); animation: pulse 1.6s ease-in-out infinite alternate; }
+#splash.done { opacity: 0; pointer-events: none; }
+@keyframes pulse { from { opacity: .45; } }
+
+#search {
+  position: fixed; z-index: 2;
+  top: calc(env(safe-area-inset-top) + 14px);
+  right: max(var(--pad, 16px), env(safe-area-inset-right));
+  width: 240px; height: 44px;
+  visibility: hidden;
+}
+.ready:not(.details-open) #search { visibility: visible; }
+#search svg {
+  position: absolute; left: 12px; top: 12px; width: 20px; height: 20px;
+  fill: none; stroke: var(--text); stroke-width: 2; stroke-linecap: round;
+  pointer-events: none;
+}
+#search input {
+  width: 100%; height: 100%;
+  padding: 0 14px 0 42px;
+  border: 1px solid #ffffff2e; border-radius: 22px;
+  background: #0b0613d9; color: var(--text);
+  font: 500 16px/1 'Figtree Variable', system-ui, sans-serif;
+  outline: none;
+}
+#search input::placeholder { color: var(--muted); }
+#search input:focus { border-color: #b06bff; box-shadow: 0 0 0 1px #b06bff, 0 0 24px #7a00ff80; }
+#search input::-webkit-search-cancel-button { filter: grayscale(1) brightness(2); }
+
+@media (max-width: 699px) {
+  #search { width: 44px; transition: width .2s; }
+  #search input { padding-right: 0; cursor: pointer; background: transparent; border-color: transparent; }
+  #search input::placeholder { color: transparent; }
+  #search:focus-within, #search:has(input:not(:placeholder-shown)) { width: calc(100vw - 2 * var(--pad, 16px)); }
+  #search:focus-within input, #search input:not(:placeholder-shown) { padding-right: 14px; cursor: text; background: #0b0613; border-color: #b06bff; }
+  #search:focus-within input::placeholder { color: var(--muted); }
+}
+
+#player {
+  width: 100vw; height: 100dvh; max-width: none; max-height: none;
+  margin: 0; padding: 0; border: 0;
+  background: #000; color: var(--text);
+}
+#player video { position: absolute; inset: 0; width: 100%; height: 100%; background: #000; outline: none; }
+#player header {
+  position: absolute; z-index: 1; inset: 0 0 auto;
+  display: flex; align-items: center; gap: 12px;
+  padding: calc(env(safe-area-inset-top) + 12px) 16px 40px;
+  background: linear-gradient(#000c, #0000);
+  pointer-events: none;
+  transition: opacity .3s;
+}
+#player.idle header:not(:focus-within) { opacity: 0; }
+#player h1 { margin: 0; font: 600 17px/1.3 'Figtree Variable', system-ui, sans-serif; }
+#player button { pointer-events: auto; cursor: pointer; color: var(--text); }
+#player button:focus-visible { outline: 2px solid #c79bff; outline-offset: 2px; }
+#player-back { width: 44px; height: 44px; flex: none; border: 0; border-radius: 50%; background: #0008; padding: 10px; }
+#player-back svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; display: block; }
+#player-error { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 8px; padding: 24px; text-align: center; background: #000; }
+#player-error[hidden] { display: none; }
+#player-retry { height: 44px; padding: 0 22px; border: 0; border-radius: 22px; background: var(--violet); font: 600 16px 'Figtree Variable', system-ui, sans-serif; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
